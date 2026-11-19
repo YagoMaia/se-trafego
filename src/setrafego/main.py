@@ -34,6 +34,7 @@ from setrafego.sources.osm import (
 )
 from setrafego.sources.survey import merge_with_base, read_survey, write_case
 from setrafego.ui.interview import collect_facts
+from setrafego.ui.relatorio_md import write_markdown
 from setrafego.ui.report import render_report
 
 CF_ACCEPT = 0.5
@@ -137,6 +138,18 @@ def cmd_calibrar(args: argparse.Namespace) -> int:
     print(render_calibration_report(calibrations))
     total = write_rules(calibrated, args.out)
     print(f"\nBase calibrada escrita em {args.out} ({total} regras)")
+    return 0
+
+
+def cmd_relatorio(args: argparse.Namespace) -> int:
+    """Gerar um relatorio Markdown do diagnostico de um caso."""
+    engine = build_engine(args.regras, args.medidas)
+    with args.caso.open(encoding="utf-8") as handle:
+        payload = json.load(handle)
+    result = engine.run(validate_facts(payload.get("fatos", payload)))
+    name = payload.get("nome", args.caso.stem)
+    path = write_markdown(result, name, args.out, payload.get("fontes"))
+    print(f"Relatório de '{name}' salvo em {path}")
     return 0
 
 
@@ -249,6 +262,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_cal.add_argument("--feedback", type=Path, default=Path("data/feedback_especialista.csv"))
     p_cal.add_argument("--out", type=Path, default=Path("data/rules_calibradas.json"))
     p_cal.set_defaults(func=cmd_calibrar)
+
+    p_rep = sub.add_parser(
+        "relatorio", help="gerar relatorio Markdown de um caso", parents=[common]
+    )
+    p_rep.add_argument("--caso", type=Path, required=True)
+    p_rep.add_argument("--out", type=Path, default=Path("docs/relatorio.md"))
+    p_rep.set_defaults(func=cmd_relatorio)
 
     p_aud = sub.add_parser(
         "auditar", help="auditar a consistencia da base de regras", parents=[common]

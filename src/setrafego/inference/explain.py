@@ -14,6 +14,8 @@ from setrafego.inference.engine import Firing, Result
 def _format_condition(attribute: str, value: Any) -> str:
     if isinstance(value, bool):
         return f"{attribute} = {'sim' if value else 'nao'}"
+    if isinstance(value, float):
+        return f"{attribute} = {value:g}"
     return f"{attribute} = {value}"
 
 
