@@ -22,7 +22,8 @@
     "visibilidade_boa": false,
     "sinalizacao_adequada": true,
     "iluminacao_noturna": true,
-    "n_faixas": 3
+    "n_faixas": 3,
+    "tem_semaforo": true
   },
   "diagnosticos_esperados": [
     "conflito_pedestre_agudo",

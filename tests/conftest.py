@@ -26,6 +26,7 @@ BASE_FACTS = {
     "sinalizacao_adequada": True,
     "iluminacao_noturna": True,
     "n_faixas": 2,
+    "tem_semaforo": True,
 }
 
 

@@ -22,7 +22,8 @@
     "visibilidade_boa": true,
     "sinalizacao_adequada": false,
     "iluminacao_noturna": false,
-    "n_faixas": 1
+    "n_faixas": 1,
+    "tem_semaforo": true
   },
   "diagnosticos_esperados": [
     "excesso_velocidade_residencial",

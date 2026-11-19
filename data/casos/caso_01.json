@@ -22,7 +22,8 @@
     "visibilidade_boa": true,
     "sinalizacao_adequada": false,
     "iluminacao_noturna": true,
-    "n_faixas": 2
+    "n_faixas": 2,
+    "tem_semaforo": true
   },
   "diagnosticos_esperados": [
     "congestao_critica",
