@@ -233,6 +233,34 @@ def load_measures(path: Path) -> dict[str, list[Measure]]:
     }
 
 
+def rule_to_dict(rule: Rule) -> dict[str, Any]:
+    """Serializar uma regra para JSON, preservando expressoes aritmeticas."""
+
+    def dump(condition: Condition) -> dict[str, Any]:
+        if condition.expression is not None:
+            return {
+                "atributo": condition.attribute,
+                "operador": condition.operator,
+                "valor_expressao": condition.expression,
+            }
+        return {
+            "atributo": condition.attribute,
+            "operador": condition.operator,
+            "valor": condition.value,
+        }
+
+    return {
+        "id": rule.id,
+        "assunto": rule.assunto,
+        "quando": {
+            "all": [dump(c) for c in rule.all_conditions],
+            "any": [dump(c) for c in rule.any_conditions],
+        },
+        "entao": {"conclusao": rule.conclusion, "cf": rule.cf},
+        "fonte": rule.fonte,
+    }
+
+
 DEFAULT_RULES = Path(__file__).resolve().parent.parent / "knowledge" / "rules.json"
 DEFAULT_MEASURES = Path(__file__).resolve().parent.parent / "knowledge" / "measures.json"
 DEFAULT_RULES_CSV = Path("data/regras_experto.csv")

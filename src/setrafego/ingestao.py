@@ -7,12 +7,11 @@ motor de inferencia consome, sem que o especialista precise programar.
 
 from __future__ import annotations
 
+import argparse
 import csv
-import json
 from pathlib import Path
-from typing import Any
 
-from setrafego.inference.knowledge import rule_from_csv_row
+from setrafego.inference.knowledge import rule_from_csv_row, rule_to_dict
 
 
 def ingest(csv_path: Path, output_path: Path) -> int:
@@ -20,43 +19,16 @@ def ingest(csv_path: Path, output_path: Path) -> int:
     with csv_path.open(encoding="utf-8", newline="") as handle:
         rules = [rule_from_csv_row(row) for row in csv.DictReader(handle)]
 
-    def dump(condition) -> dict[str, Any]:
-        if condition.expression is not None:
-            return {
-                "atributo": condition.attribute,
-                "operador": condition.operator,
-                "valor_expressao": condition.expression,
-            }
-        return {
-            "atributo": condition.attribute,
-            "operador": condition.operator,
-            "valor": condition.value,
-        }
-
-    payload = [
-        {
-            "id": rule.id,
-            "assunto": rule.assunto,
-            "quando": {
-                "all": [dump(c) for c in rule.all_conditions],
-                "any": [dump(c) for c in rule.any_conditions],
-            },
-            "entao": {"conclusao": rule.conclusion, "cf": rule.cf},
-            "fonte": rule.fonte,
-        }
-        for rule in rules
-    ]
-
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with output_path.open("w", encoding="utf-8") as handle:
-        json.dump(payload, handle, ensure_ascii=False, indent=2)
-    return len(payload)
+        import json
+
+        json.dump([rule_to_dict(rule) for rule in rules], handle, ensure_ascii=False, indent=2)
+    return len(rules)
 
 
 def main() -> None:
     """Ponto de entrada da linha de comando de ingestao."""
-    import argparse
-
     parser = argparse.ArgumentParser(description="Converter CSV do especialista em rules.json")
     parser.add_argument("--csv", type=Path, default=Path("data/regras_experto.csv"))
     parser.add_argument("--out", type=Path, default=Path("data/rules.json"))
