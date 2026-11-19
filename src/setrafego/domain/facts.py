@@ -164,6 +164,11 @@ ATTRIBUTES: dict[str, Attribute] = {
         minimum=1,
         maximum=6,
     ),
+    "tem_semaforo": Attribute(
+        "tem_semaforo",
+        "A intersecao possui controle semaforico",
+        "bool",
+    ),
 }
 
 
@@ -189,8 +194,8 @@ def _coerce_number(raw: Any, name: str, kind: str) -> float:
         raise ValueError(f"{name}: valor {raw!r} não é numérico") from exc
 
 
-def _coerce(attr: Attribute, raw: Any) -> Any:
-    """Converter um valor bruto (JSON/CLI) para o tipo do atributo."""
+def coerce_value(attr: Attribute, raw: Any) -> Any:
+    """Converter um valor bruto (JSON, CSV ou CLI) para o tipo do atributo."""
     if attr.kind == "bool":
         return _coerce_bool(raw, attr.name)
     if attr.kind in ("int", "float"):
@@ -216,7 +221,7 @@ def validate_facts(raw: dict[str, Any]) -> dict[str, Any]:
         attr = ATTRIBUTES.get(name)
         if attr is None:
             raise ValueError(f"atributo desconhecido: {name}")
-        value = _coerce(attr, raw_value)
+        value = coerce_value(attr, raw_value)
         _check_range(attr, value)
         facts[name] = value
 

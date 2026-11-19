@@ -837,5 +837,24 @@
       "cf": 0.5
     },
     "fonte": "Green Book (ITE)"
+  },
+  {
+    "id": "R050",
+    "assunto": "timing",
+    "quando": {
+      "all": [
+        {
+          "atributo": "tem_semaforo",
+          "operador": "==",
+          "valor": false
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "intersecao_nao_semaforizada",
+      "cf": 0.9
+    },
+    "fonte": "Green Book (ITE), controle não semaforizado"
   }
 ]

@@ -399,5 +399,21 @@
       "eficacia": 0.85,
       "observacao": "Combina redução de velocidade e de conflitos."
     }
+  ],
+  "intersecao_nao_semaforizada": [
+    {
+      "name": "Estudo de implantação de controle semafórico",
+      "custo": "alto",
+      "prazo": "longo",
+      "eficacia": 0.75,
+      "observacao": "Avaliar antes: sinalização estática ou rotatória podem ser suficientes."
+    },
+    {
+      "name": "Instalar sinalização estática reforçada (parada, preferência, radar)",
+      "custo": "baixo",
+      "prazo": "curto",
+      "eficacia": 0.5,
+      "observacao": "Medida provisória enquanto o estudo não é concluído."
+    }
   ]
 }

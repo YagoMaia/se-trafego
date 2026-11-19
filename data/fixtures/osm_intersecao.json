@@ -1,0 +1,32 @@
+{
+  "elements": [
+    {
+      "type": "node",
+      "id": 5123456789,
+      "lat": -19.9291,
+      "lon": -43.9387,
+      "tags": {"highway": "traffic_signal", "light": "3"}
+    },
+    {
+      "type": "way",
+      "id": 400001,
+      "tags": {
+        "highway": "primary",
+        "name": "Av. de exemplo",
+        "lanes": "3",
+        "maxspeed": "50 km/h",
+        "junction": "signalized"
+      }
+    },
+    {
+      "type": "way",
+      "id": 400002,
+      "tags": {"highway": "residential", "name": "Rua de exemplo", "lanes": "1"}
+    },
+    {
+      "type": "way",
+      "id": 400003,
+      "tags": {"highway": "footway", "footway": "crossing"}
+    }
+  ]
+}

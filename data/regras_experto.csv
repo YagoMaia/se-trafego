@@ -35,3 +35,4 @@ R042,geometria,capacidade_esgotada >= 0.5; geometria_insuficiente >= 0.5,,reconf
 R043,geometria,congestao_critica >= 0.5; tipo_via == arterial,,demanda_acima_via_arterial,0.70,"meta-inferencia"
 R044,seguranca,excesso_velocidade_residencial >= 0.5; ponto_critico_acidentes >= 0.5,,calming_necessario,0.80,"meta-inferencia"
 R045,geometria,fila_excessiva >= 0.5; n_faixas >= 4,,conflito_de_faixas,0.50,"Green Book (ITE)"
+R050,timing,tem_semaforo == nao,,intersecao_nao_semaforizada,0.90,"Green Book (ITE), controle não semaforizado"

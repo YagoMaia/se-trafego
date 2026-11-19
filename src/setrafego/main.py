@@ -25,6 +25,13 @@ from setrafego.inference.knowledge import (
     load_rules,
 )
 from setrafego.ingestao import ingest
+from setrafego.sources.osm import (
+    fetch_elements,
+    load_response,
+    parse_elements,
+    pending_attributes,
+)
+from setrafego.sources.survey import merge_with_base, read_survey, write_case
 from setrafego.ui.interview import collect_facts
 from setrafego.ui.report import render_report
 
@@ -132,6 +139,41 @@ def cmd_calibrar(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_origem(args: argparse.Namespace) -> int:
+    """Importar fatos observables de uma intersecao real do OpenStreetMap."""
+    try:
+        elements = (
+            load_response(args.from_json) if args.from_json else fetch_elements(args.lat, args.lon)
+        )
+    except RuntimeError as exc:
+        print(f"Não foi possível consultar o OpenStreetMap: {exc}", file=sys.stderr)
+        print("Salve a resposta em um JSON e use --from-json, ou preencha o levantamento.")
+        return 1
+
+    facts = parse_elements(elements)
+    if not facts:
+        print("Nenhum atributo util encontrado nas proximidades do ponto informado.")
+        return 1
+    sources = {name: "OpenStreetMap (Overpass)" for name in facts}
+    write_case(args.nome, facts, sources, args.out, pending_attributes(facts))
+    print(f"Intersecao '{args.nome}': fatos importados -> {', '.join(sorted(facts))}")
+    print(f"Pendentes para levantamento de campo: {len(pending_attributes(facts))}")
+    return 0
+
+
+def cmd_levantamento(args: argparse.Namespace) -> int:
+    """Combinar um levantamento de campo (CSV) com uma base de fatos existente."""
+    facts, sources = read_survey(args.csv)
+    if args.base:
+        merged = merge_with_base(args.base, facts, sources)
+        name, facts, sources = merged["nome"], merged["fatos"], merged["fontes"]
+    else:
+        name = args.nome
+    write_case(name, facts, sources, args.out)
+    print(f"Caso '{name}' escrito em {args.out} com {len(facts)} fatos.")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Montar a interface de linha de comando do sistema."""
     common = argparse.ArgumentParser(add_help=False)
@@ -194,6 +236,21 @@ def build_parser() -> argparse.ArgumentParser:
     p_cal.add_argument("--feedback", type=Path, default=Path("data/feedback_especialista.csv"))
     p_cal.add_argument("--out", type=Path, default=Path("data/rules_calibradas.json"))
     p_cal.set_defaults(func=cmd_calibrar)
+
+    p_org = sub.add_parser("origem", help="importar fatos de uma intersecao real do OpenStreetMap")
+    p_org.add_argument("--lat", type=float, required=True)
+    p_org.add_argument("--lon", type=float, required=True)
+    p_org.add_argument("--nome", default="Intersecao OSM")
+    p_org.add_argument("--from-json", type=Path, help="resposta Overpass salva em disco")
+    p_org.add_argument("--out", type=Path, default=Path("data/casos/caso_draft.json"))
+    p_org.set_defaults(func=cmd_origem)
+
+    p_sur = sub.add_parser("levantamento", help="mesclar CSV de levantamento de campo")
+    p_sur.add_argument("--csv", type=Path, default=Path("data/levantamento_campo.csv"))
+    p_sur.add_argument("--base", type=Path, help="caso base gerado pelo comando origem")
+    p_sur.add_argument("--nome", default="Intersecao levantada")
+    p_sur.add_argument("--out", type=Path, default=Path("data/casos/caso_levantamento.json"))
+    p_sur.set_defaults(func=cmd_levantamento)
 
     return parser
 
