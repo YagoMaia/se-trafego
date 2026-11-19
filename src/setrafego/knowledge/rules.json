@@ -1,0 +1,841 @@
+[
+  {
+    "id": "R001",
+    "assunto": "demanda",
+    "quando": {
+      "all": [
+        {
+          "atributo": "grau_saturacao",
+          "operador": ">=",
+          "valor": 0.9
+        },
+        {
+          "atributo": "delay_medio_s",
+          "operador": ">",
+          "valor": 80.0
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "congestao_critica",
+      "cf": 0.85
+    },
+    "fonte": "HCM 6th ed., cap. 19 (LOS F)"
+  },
+  {
+    "id": "R002",
+    "assunto": "demanda",
+    "quando": {
+      "all": [
+        {
+          "atributo": "grau_saturacao",
+          "operador": ">=",
+          "valor": 0.8
+        },
+        {
+          "atributo": "delay_medio_s",
+          "operador": ">",
+          "valor": 55.0
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "congestao_significativa",
+      "cf": 0.7
+    },
+    "fonte": "HCM 6th ed., cap. 19 (LOS D/E)"
+  },
+  {
+    "id": "R003",
+    "assunto": "demanda",
+    "quando": {
+      "all": [
+        {
+          "atributo": "grau_saturacao",
+          "operador": ">=",
+          "valor": 1.0
+        },
+        {
+          "atributo": "fila_max_m",
+          "operador": ">",
+          "valor": 150.0
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "capacidade_esgotada",
+      "cf": 0.8
+    },
+    "fonte": "HCM 6th ed., cap. 19"
+  },
+  {
+    "id": "R004",
+    "assunto": "demanda",
+    "quando": {
+      "all": [
+        {
+          "atributo": "fila_max_m",
+          "operador": ">",
+          "valor": 120.0
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "fila_excessiva",
+      "cf": 0.6
+    },
+    "fonte": "ITE Traffic Engineering Handbook"
+  },
+  {
+    "id": "R005",
+    "assunto": "demanda",
+    "quando": {
+      "all": [
+        {
+          "atributo": "grau_saturacao",
+          "operador": "<",
+          "valor": 0.35
+        },
+        {
+          "atributo": "fila_max_m",
+          "operador": "<",
+          "valor": 30.0
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "ociosidade_semaforica",
+      "cf": 0.55
+    },
+    "fonte": "HCM 6th ed., cap. 19 (LOS A)"
+  },
+  {
+    "id": "R006",
+    "assunto": "demanda",
+    "quando": {
+      "all": [
+        {
+          "atributo": "volume_veiculos_veh_h",
+          "operador": ">=",
+          "valor": 1500.0
+        },
+        {
+          "atributo": "grau_saturacao",
+          "operador": ">=",
+          "valor": 0.75
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "demanda_alta_concentrada",
+      "cf": 0.55
+    },
+    "fonte": "Manual de Engenharia de Trafego (CGU)"
+  },
+  {
+    "id": "R007",
+    "assunto": "demanda",
+    "quando": {
+      "all": [
+        {
+          "atributo": "participacao_pedestre_acidentes",
+          "operador": ">=",
+          "valor": 0.3
+        },
+        {
+          "atributo": "acidentes_5anos",
+          "operador": ">=",
+          "valor": 5.0
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "pedestre_fator_dominante",
+      "cf": 0.6
+    },
+    "fonte": "ITE Traffic Engineering Handbook"
+  },
+  {
+    "id": "R010",
+    "assunto": "timing",
+    "quando": {
+      "all": [
+        {
+          "atributo": "ciclo_atual_s",
+          "operador": "<",
+          "valor_expressao": "ciclo_webster_s - 10"
+        },
+        {
+          "atributo": "grau_saturacao",
+          "operador": "<=",
+          "valor": 0.9
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "ciclo_subdimensionado",
+      "cf": 0.75
+    },
+    "fonte": "Webster (1958)"
+  },
+  {
+    "id": "R011",
+    "assunto": "timing",
+    "quando": {
+      "all": [
+        {
+          "atributo": "excesso_ciclo_s",
+          "operador": ">",
+          "valor": 30.0
+        },
+        {
+          "atributo": "grau_saturacao",
+          "operador": "<",
+          "valor": 0.7
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "ciclo_excessivo",
+      "cf": 0.65
+    },
+    "fonte": "Webster (1958)"
+  },
+  {
+    "id": "R012",
+    "assunto": "timing",
+    "quando": {
+      "all": [
+        {
+          "atributo": "deficit_verde_pedestre_s",
+          "operador": ">",
+          "valor": 5.0
+        },
+        {
+          "atributo": "volume_pedestres_peds_h",
+          "operador": ">=",
+          "valor": 50.0
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "verde_pedestre_insuficiente",
+      "cf": 0.7
+    },
+    "fonte": "HCM 6th ed., cap. 23"
+  },
+  {
+    "id": "R013",
+    "assunto": "timing",
+    "quando": {
+      "all": [
+        {
+          "atributo": "n_fases",
+          "operador": ">=",
+          "valor": 3.0
+        },
+        {
+          "atributo": "desfase_s",
+          "operador": "==",
+          "valor": 0.0
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "falta_coordenacao",
+      "cf": 0.5
+    },
+    "fonte": "Green Book (ITE), coordenacao semafórica"
+  },
+  {
+    "id": "R014",
+    "assunto": "timing",
+    "quando": {
+      "all": [
+        {
+          "atributo": "ciclo_atual_s",
+          "operador": ">=",
+          "valor": 180.0
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "ciclo_acima_limite_pratico",
+      "cf": 0.65
+    },
+    "fonte": "Green Book (ITE)"
+  },
+  {
+    "id": "R015",
+    "assunto": "timing",
+    "quando": {
+      "all": [
+        {
+          "atributo": "verde_principal_s",
+          "operador": "<",
+          "valor": 15.0
+        },
+        {
+          "atributo": "grau_saturacao",
+          "operador": ">=",
+          "valor": 0.7
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "verde_critico_baixo",
+      "cf": 0.55
+    },
+    "fonte": "Green Book (ITE)"
+  },
+  {
+    "id": "R016",
+    "assunto": "timing",
+    "quando": {
+      "all": [
+        {
+          "atributo": "desfase_s",
+          "operador": ">",
+          "valor": 60.0
+        },
+        {
+          "atributo": "tipo_via",
+          "operador": "==",
+          "valor_expressao": "arterial"
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "desfase_inadequado",
+      "cf": 0.45
+    },
+    "fonte": "Manual de controle semafórico"
+  },
+  {
+    "id": "R017",
+    "assunto": "timing",
+    "quando": {
+      "all": [
+        {
+          "atributo": "ociosidade_semaforica",
+          "operador": ">=",
+          "valor": 0.5
+        },
+        {
+          "atributo": "ciclo_atual_s",
+          "operador": ">",
+          "valor": 60.0
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "timing_desajustado",
+      "cf": 0.45
+    },
+    "fonte": "meta-inferencia (Webster)"
+  },
+  {
+    "id": "R020",
+    "assunto": "pedestre",
+    "quando": {
+      "all": [
+        {
+          "atributo": "volume_pedestres_peds_h",
+          "operador": ">=",
+          "valor": 100.0
+        },
+        {
+          "atributo": "acidentes_com_pedestre",
+          "operador": ">=",
+          "valor": 3.0
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "conflito_pedestre_agudo",
+      "cf": 0.8
+    },
+    "fonte": "ITE Traffic Engineering Handbook"
+  },
+  {
+    "id": "R021",
+    "assunto": "pedestre",
+    "quando": {
+      "all": [
+        {
+          "atributo": "largura_travessia_m",
+          "operador": ">=",
+          "valor": 18.0
+        },
+        {
+          "atributo": "verde_pedestre_necessario_s",
+          "operador": ">",
+          "valor_expressao": "verde_principal_s"
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "travessia_longa_sem_refugio",
+      "cf": 0.7
+    },
+    "fonte": "HCM 6th ed., cap. 23"
+  },
+  {
+    "id": "R022",
+    "assunto": "pedestre",
+    "quando": {
+      "all": [
+        {
+          "atributo": "conflito_pedestre_agudo",
+          "operador": ">=",
+          "valor": 0.5
+        },
+        {
+          "atributo": "verde_pedestre_insuficiente",
+          "operador": ">=",
+          "valor": 0.5
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "prioridade_pedestre_alta",
+      "cf": 0.8
+    },
+    "fonte": "meta-inferencia"
+  },
+  {
+    "id": "R023",
+    "assunto": "pedestre",
+    "quando": {
+      "all": [
+        {
+          "atributo": "acidentes_com_pedestre",
+          "operador": ">=",
+          "valor": 5.0
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "risco_pedestre_elevado",
+      "cf": 0.7
+    },
+    "fonte": "Manual Brasileiro de Sinalizacao"
+  },
+  {
+    "id": "R024",
+    "assunto": "pedestre",
+    "quando": {
+      "all": [
+        {
+          "atributo": "volume_pedestres_peds_h",
+          "operador": ">=",
+          "valor": 150.0
+        },
+        {
+          "atributo": "largura_travessia_m",
+          "operador": ">=",
+          "valor": 15.0
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "travessia_demanda_alta",
+      "cf": 0.55
+    },
+    "fonte": "Manual de desenho urbano"
+  },
+  {
+    "id": "R025",
+    "assunto": "pedestre",
+    "quando": {
+      "all": [
+        {
+          "atributo": "conflito_pedestre_agudo",
+          "operador": ">=",
+          "valor": 0.5
+        },
+        {
+          "atributo": "tipo_via",
+          "operador": "==",
+          "valor_expressao": "arterial"
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "travessia_semaforizada_necessaria",
+      "cf": 0.7
+    },
+    "fonte": "meta-inferencia"
+  },
+  {
+    "id": "R030",
+    "assunto": "seguranca",
+    "quando": {
+      "all": [
+        {
+          "atributo": "acidentes_5anos",
+          "operador": ">=",
+          "valor": 10.0
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "ponto_critico_acidentes",
+      "cf": 0.85
+    },
+    "fonte": "ITE Traffic Engineering Handbook"
+  },
+  {
+    "id": "R031",
+    "assunto": "seguranca",
+    "quando": {
+      "all": [
+        {
+          "atributo": "zoneamento",
+          "operador": "==",
+          "valor_expressao": "residencial"
+        },
+        {
+          "atributo": "velocidade_nominal_kmh",
+          "operador": ">=",
+          "valor": 50.0
+        },
+        {
+          "atributo": "acidentes_5anos",
+          "operador": ">=",
+          "valor": 5.0
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "excesso_velocidade_residencial",
+      "cf": 0.75
+    },
+    "fonte": "Critérios de traffic calming (NHTSA)"
+  },
+  {
+    "id": "R032",
+    "assunto": "seguranca",
+    "quando": {
+      "all": [
+        {
+          "atributo": "velocidade_nominal_kmh",
+          "operador": ">=",
+          "valor": 60.0
+        },
+        {
+          "atributo": "volume_pedestres_peds_h",
+          "operador": ">=",
+          "valor": 80.0
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "velocidade_incompativel_pedestres",
+      "cf": 0.65
+    },
+    "fonte": "ITE Traffic Engineering Handbook"
+  },
+  {
+    "id": "R033",
+    "assunto": "seguranca",
+    "quando": {
+      "all": [
+        {
+          "atributo": "sinalizacao_adequada",
+          "operador": "==",
+          "valor": false
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "sinalizacao_deficiente",
+      "cf": 0.6
+    },
+    "fonte": "Manual Brasileiro de Sinalizacao"
+  },
+  {
+    "id": "R034",
+    "assunto": "seguranca",
+    "quando": {
+      "all": [
+        {
+          "atributo": "visibilidade_boa",
+          "operador": "==",
+          "valor": false
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "visibilidade_deficiente",
+      "cf": 0.55
+    },
+    "fonte": "Manual Brasileiro de Sinalizacao"
+  },
+  {
+    "id": "R035",
+    "assunto": "seguranca",
+    "quando": {
+      "all": [
+        {
+          "atributo": "iluminacao_noturna",
+          "operador": "==",
+          "valor": false
+        },
+        {
+          "atributo": "acidentes_5anos",
+          "operador": ">=",
+          "valor": 5.0
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "iluminacao_insuficiente",
+      "cf": 0.55
+    },
+    "fonte": "ITE Traffic Engineering Handbook"
+  },
+  {
+    "id": "R036",
+    "assunto": "seguranca",
+    "quando": {
+      "all": [
+        {
+          "atributo": "equipamentos_sensibles",
+          "operador": "==",
+          "valor": true
+        },
+        {
+          "atributo": "velocidade_nominal_kmh",
+          "operador": ">=",
+          "valor": 50.0
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "zona_sensivel_velocidade",
+      "cf": 0.75
+    },
+    "fonte": "MANUAL CONTRA - escolas e hospitais"
+  },
+  {
+    "id": "R037",
+    "assunto": "seguranca",
+    "quando": {
+      "all": [
+        {
+          "atributo": "velocidade_nominal_kmh",
+          "operador": ">=",
+          "valor": 60.0
+        },
+        {
+          "atributo": "acidentes_com_pedestre",
+          "operador": ">=",
+          "valor": 3.0
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "risco_velocidade_pedestre",
+      "cf": 0.7
+    },
+    "fonte": "OMS / IT"
+  },
+  {
+    "id": "R038",
+    "assunto": "seguranca",
+    "quando": {
+      "all": [
+        {
+          "atributo": "acidentes_5anos",
+          "operador": ">=",
+          "valor": 6.0
+        },
+        {
+          "atributo": "fila_max_m",
+          "operador": ">",
+          "valor": 80.0
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "acidentabilidade_por_congestao",
+      "cf": 0.5
+    },
+    "fonte": "Studies on congestion-related crashes"
+  },
+  {
+    "id": "R040",
+    "assunto": "geometria",
+    "quando": {
+      "all": [
+        {
+          "atributo": "n_faixas",
+          "operador": "<=",
+          "valor": 1.0
+        },
+        {
+          "atributo": "volume_veiculos_veh_h",
+          "operador": ">=",
+          "valor": 900.0
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "geometria_insuficiente",
+      "cf": 0.6
+    },
+    "fonte": "Green Book (ITE)"
+  },
+  {
+    "id": "R041",
+    "assunto": "geometria",
+    "quando": {
+      "all": [
+        {
+          "atributo": "grau_saturacao",
+          "operador": ">=",
+          "valor": 0.85
+        },
+        {
+          "atributo": "geometria_insuficiente",
+          "operador": ">=",
+          "valor": 0.5
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "saturacao_por_geometria",
+      "cf": 0.7
+    },
+    "fonte": "meta-inferencia"
+  },
+  {
+    "id": "R042",
+    "assunto": "geometria",
+    "quando": {
+      "all": [
+        {
+          "atributo": "capacidade_esgotada",
+          "operador": ">=",
+          "valor": 0.5
+        },
+        {
+          "atributo": "geometria_insuficiente",
+          "operador": ">=",
+          "valor": 0.5
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "reconfiguracao_geometrica_necessaria",
+      "cf": 0.8
+    },
+    "fonte": "meta-inferencia"
+  },
+  {
+    "id": "R043",
+    "assunto": "geometria",
+    "quando": {
+      "all": [
+        {
+          "atributo": "congestao_critica",
+          "operador": ">=",
+          "valor": 0.5
+        },
+        {
+          "atributo": "tipo_via",
+          "operador": "==",
+          "valor_expressao": "arterial"
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "demanda_acima_via_arterial",
+      "cf": 0.7
+    },
+    "fonte": "meta-inferencia"
+  },
+  {
+    "id": "R044",
+    "assunto": "seguranca",
+    "quando": {
+      "all": [
+        {
+          "atributo": "excesso_velocidade_residencial",
+          "operador": ">=",
+          "valor": 0.5
+        },
+        {
+          "atributo": "ponto_critico_acidentes",
+          "operador": ">=",
+          "valor": 0.5
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "calming_necessario",
+      "cf": 0.8
+    },
+    "fonte": "meta-inferencia"
+  },
+  {
+    "id": "R045",
+    "assunto": "geometria",
+    "quando": {
+      "all": [
+        {
+          "atributo": "fila_excessiva",
+          "operador": ">=",
+          "valor": 0.5
+        },
+        {
+          "atributo": "n_faixas",
+          "operador": ">=",
+          "valor": 4.0
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "conflito_de_faixas",
+      "cf": 0.5
+    },
+    "fonte": "Green Book (ITE)"
+  }
+]

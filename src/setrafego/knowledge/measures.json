@@ -1,0 +1,403 @@
+{
+  "congestao_critica": [
+    {
+      "name": "Reprogramar o plano semafórico (ciclo Webster + repartição de verde)",
+      "custo": "baixo",
+      "prazo": "curto",
+      "eficacia": 0.8,
+      "observacao": "Ganho imediato; reavaliar saturação após o ajuste."
+    },
+    {
+      "name": "Implantar fase de liberação de fila (overlap)",
+      "custo": "baixo",
+      "prazo": "curto",
+      "eficacia": 0.6,
+      "observacao": "Indicado quando a fila da fase anterior invade a travessia."
+    },
+    {
+      "name": "Ampliar faixa de divergência na abordagem crítica",
+      "custo": "médio",
+      "prazo": "médio",
+      "eficacia": 0.65,
+      "observacao": "Exige estudo geométrico e realocação de estacionamento."
+    }
+  ],
+  "congestao_significativa": [
+    {
+      "name": "Revisar tempos de verde por fase",
+      "custo": "baixo",
+      "prazo": "curto",
+      "eficacia": 0.65,
+      "observacao": "Repartição proporcional ao fluxo crítico de cada fase."
+    },
+    {
+      "name": "Coordenação semafórica com interseções vizinhas",
+      "custo": "médio",
+      "prazo": "médio",
+      "eficacia": 0.7,
+      "observacao": "Verde contínuo reduz atraso em eixos arteriais."
+    }
+  ],
+  "capacidade_esgotada": [
+    {
+      "name": "Estudo de reconfiguração da interseção (raio de curva, faixas, ilhas)",
+      "custo": "médio",
+      "prazo": "médio",
+      "eficacia": 0.7,
+      "observacao": "Timing não resolve demanda acima da capacidade física."
+    },
+    {
+      "name": "Gestão de demanda / restrictão de tráfego de passagem",
+      "custo": "baixo",
+      "prazo": "médio",
+      "eficacia": 0.5,
+      "observacao": "Combinar com rotas alternativas sinalizadas."
+    }
+  ],
+  "fila_excessiva": [
+    {
+      "name": "Pré-sinalização e painéis de informação de fila",
+      "custo": "baixo",
+      "prazo": "curto",
+      "eficacia": 0.45,
+      "observacao": "Melhora segurança, não reduz atraso."
+    },
+    {
+      "name": "Aumentar ciclo até o limite prático (180 s)",
+      "custo": "baixo",
+      "prazo": "curto",
+      "eficacia": 0.6,
+      "observacao": "Só se a saturação justificar; monitorar LOS."
+    }
+  ],
+  "ociosidade_semaforica": [
+    {
+      "name": "Reduzir ciclo ou passar a controle não semaforizado",
+      "custo": "baixo",
+      "prazo": "curto",
+      "eficacia": 0.7,
+      "observacao": "Semáforo ocioso gera atraso desnecessário e desrespeito."
+    },
+    {
+      "name": "Instalar detecção por laço/vidéo para ciclo demandado",
+      "custo": "médio",
+      "prazo": "médio",
+      "eficacia": 0.65,
+      "observacao": "Ciclo variável conforme demanda real."
+    }
+  ],
+  "demanda_alta_concentrada": [
+    {
+      "name": "Estudo de rotas alternativas e sinalização de desvio",
+      "custo": "baixo",
+      "prazo": "médio",
+      "eficacia": 0.55,
+      "observacao": "Redistribui fluxo antes da interseção crítica."
+    }
+  ],
+  "pedestre_fator_dominante": [
+    {
+      "name": "Auditoria de travessias e refúgios",
+      "custo": "médio",
+      "prazo": "médio",
+      "eficacia": 0.7,
+      "observacao": "Priorizar travessias com maior volume e velocidade."
+    }
+  ],
+  "ciclo_subdimensionado": [
+    {
+      "name": "Aumentar o ciclo para o valor otimizado de Webster",
+      "custo": "baixo",
+      "prazo": "curto",
+      "eficacia": 0.75,
+      "observacao": "Verificar tempo de perdas antes de aplicar."
+    }
+  ],
+  "ciclo_excessivo": [
+    {
+      "name": "Reduzir ciclo e reequilibrar verdes",
+      "custo": "baixo",
+      "prazo": "curto",
+      "eficacia": 0.7,
+      "observacao": "Ciclo longo em interseção ociosa aumenta atraso."
+    }
+  ],
+  "verde_pedestre_insuficiente": [
+    {
+      "name": "Ampliar tempo de verde para pedestres (LTSC)",
+      "custo": "baixo",
+      "prazo": "curto",
+      "eficacia": 0.75,
+      "observacao": "Base: 3 s de início + travessia a 1,2 m/s."
+    },
+    {
+      "name": "Instalar ilha de refúgio para reduzir distância de travessia",
+      "custo": "médio",
+      "prazo": "médio",
+      "eficacia": 0.7,
+      "observacao": "Permite travessias em duas etapas."
+    }
+  ],
+  "falta_coordenacao": [
+    {
+      "name": "Coordenar desfases com a interseção de referência",
+      "custo": "baixo",
+      "prazo": "curto",
+      "eficacia": 0.65,
+      "observacao": "Onda verde no eixo arterial."
+    }
+  ],
+  "ciclo_acima_limite_pratico": [
+    {
+      "name": "Reduzir ciclo e avaliar capacidade real",
+      "custo": "baixo",
+      "prazo": "curto",
+      "eficacia": 0.55,
+      "observacao": "Ciclo acima de 180 s indica problema de capacidade."
+    }
+  ],
+  "verde_critico_baixo": [
+    {
+      "name": "Repartir verde proporcionalmente ao volume crítico",
+      "custo": "baixo",
+      "prazo": "curto",
+      "eficacia": 0.6,
+      "observacao": "Verde abaixo de 15 s gera fila residual."
+    }
+  ],
+  "desfase_inadequado": [
+    {
+      "name": "Recalcular desfase para formar onda verde",
+      "custo": "baixo",
+      "prazo": "curto",
+      "eficacia": 0.6,
+      "observacao": "Usar ciclo comum do eixo."
+    }
+  ],
+  "timing_desajustado": [
+    {
+      "name": "Passar a ciclo demandado (actuated)",
+      "custo": "médio",
+      "prazo": "médio",
+      "eficacia": 0.6,
+      "observacao": "Evita verde para fase sem demanda."
+    }
+  ],
+  "conflito_pedestre_agudo": [
+    {
+      "name": "Travessia semaforizada com tempo exclusivo de pedestre",
+      "custo": "médio",
+      "prazo": "curto",
+      "eficacia": 0.8,
+      "observacao": "Eliminar conflito direto veículo-pedestre."
+    },
+    {
+      "name": "Refúgio central e ampliação das calçadas",
+      "custo": "médio",
+      "prazo": "médio",
+      "eficacia": 0.7,
+      "observacao": "Reduz distância travessada."
+    }
+  ],
+  "travessia_longa_sem_refugio": [
+    {
+      "name": "Instalar ilha de refúgio",
+      "custo": "médio",
+      "prazo": "médio",
+      "eficacia": 0.75,
+      "observacao": "Travessia em duas etapas reduz tempo exposto."
+    }
+  ],
+  "prioridade_pedestre_alta": [
+    {
+      "name": "Plano de segurança pedestre (BTM / Complete Streets)",
+      "custo": "médio",
+      "prazo": "médio",
+      "eficacia": 0.8,
+      "observacao": "Medidas integradas: travessia, velocidade e sinalização."
+    }
+  ],
+  "risco_pedestre_elevado": [
+    {
+      "name": "Sinalização de travessia elevadas e marking reforçado",
+      "custo": "baixo",
+      "prazo": "curto",
+      "eficacia": 0.55,
+      "observacao": "Baixo custo, ganho imediato de visibilidade."
+    }
+  ],
+  "travessia_demanda_alta": [
+    {
+      "name": "Semáforo de pedestres com detecção por botão/vidéo",
+      "custo": "médio",
+      "prazo": "médio",
+      "eficacia": 0.65,
+      "observacao": "Ajusta o verde ao volume real de pedestres."
+    }
+  ],
+  "travessia_semaforizada_necessaria": [
+    {
+      "name": "Instalar controle semafórico para pedestres",
+      "custo": "médio",
+      "prazo": "médio",
+      "eficacia": 0.75,
+      "observacao": "Indicado em arteriais com travessia intensa."
+    }
+  ],
+  "ponto_critico_acidentes": [
+    {
+      "name": "Diagnóstico de black spot e medidas de calming",
+      "custo": "médio",
+      "prazo": "médio",
+      "eficacia": 0.8,
+      "observacao": "Lombadas, chicanes, redução de velocidade regulamentada."
+    },
+    {
+      "name": "Auditoria de sinalização e visibilidade",
+      "custo": "baixo",
+      "prazo": "curto",
+      "eficacia": 0.6,
+      "observacao": "Remover obstruções e reforçar marcas."
+    }
+  ],
+  "excesso_velocidade_residencial": [
+    {
+      "name": "Redução da velocidade regulamentada para 30 km/h",
+      "custo": "baixo",
+      "prazo": "curto",
+      "eficacia": 0.7,
+      "observacao": "Zona 30 em área residencial."
+    },
+    {
+      "name": "Lombadas e chicane (traffic calming)",
+      "custo": "médio",
+      "prazo": "médio",
+      "eficacia": 0.8,
+      "observacao": "Redução física de velocidade, mais eficaz que só sinalização."
+    },
+    {
+      "name": "Radar educativo",
+      "custo": "baixo",
+      "prazo": "curto",
+      "eficacia": 0.45,
+      "observacao": "Complemento pedagógico."
+    }
+  ],
+  "velocidade_incompativel_pedestres": [
+    {
+      "name": "Redução de velocidade regulamentada e travessias protegidas",
+      "custo": "médio",
+      "prazo": "curto",
+      "eficacia": 0.75,
+      "observacao": "Risco aumenta exponencialmente acima de 60 km/h."
+    }
+  ],
+  "sinalizacao_deficiente": [
+    {
+      "name": "Revisão da sinalização vertical e horizontal",
+      "custo": "baixo",
+      "prazo": "curto",
+      "eficacia": 0.6,
+      "observacao": "Conformidade com o Manual Brasileiro de Sinalização."
+    }
+  ],
+  "visibilidade_deficiente": [
+    {
+      "name": "Remover obstruções visuais (vegetação, mobiliário)",
+      "custo": "baixo",
+      "prazo": "curto",
+      "eficacia": 0.55,
+      "observacao": "Triângulo de visibilidade nas abordagens."
+    }
+  ],
+  "iluminacao_insuficiente": [
+    {
+      "name": "Implantar iluminação específica da interseção",
+      "custo": "médio",
+      "prazo": "médio",
+      "eficacia": 0.65,
+      "observacao": "Acidentes noturnos caem com iluminação adequada."
+    }
+  ],
+  "zona_sensivel_velocidade": [
+    {
+      "name": "Zona 30 km/h com medidas de acalmamento",
+      "custo": "médio",
+      "prazo": "curto",
+      "eficacia": 0.75,
+      "observacao": "Escolas e hospitais exigem velocidade baixa comprovada."
+    }
+  ],
+  "risco_velocidade_pedestre": [
+    {
+      "name": "Travessias elevadas e refúgios",
+      "custo": "médio",
+      "prazo": "médio",
+      "eficacia": 0.7,
+      "observacao": "Pedestre ganha prioridade física na travessia."
+    }
+  ],
+  "acidentabilidade_por_congestao": [
+    {
+      "name": "Gestão de fila e separação de modos",
+      "custo": "médio",
+      "prazo": "médio",
+      "eficacia": 0.6,
+      "observacao": "Fila longa aumenta conflito lateral e travessias improvisadas."
+    }
+  ],
+  "geometria_insuficiente": [
+    {
+      "name": "Realocação de faixas e raio de curva",
+      "custo": "médio",
+      "prazo": "médio",
+      "eficacia": 0.65,
+      "observacao": "Geometria define a capacidade antes do timing."
+    }
+  ],
+  "saturacao_por_geometria": [
+    {
+      "name": "Reconfiguração geométrica da interseção",
+      "custo": "médio",
+      "prazo": "médio",
+      "eficacia": 0.7,
+      "observacao": "Sem mudança geométrica, o timing não resolve."
+    }
+  ],
+  "reconfiguracao_geometrica_necessaria": [
+    {
+      "name": "Projeto de reconfiguração (faixas, raio, ilhas, ciclo via)",
+      "custo": "alto",
+      "prazo": "longo",
+      "eficacia": 0.85,
+      "observacao": "Intervenção estrutural; exigir projeto e GMUD."
+    }
+  ],
+  "demanda_acima_via_arterial": [
+    {
+      "name": "Plano de gestão de demanda e rotas alternativas",
+      "custo": "médio",
+      "prazo": "médio",
+      "eficacia": 0.6,
+      "observacao": "Redistribuir fluxo antes da interseção."
+    }
+  ],
+  "conflito_de_faixas": [
+    {
+      "name": "Reorganização de faixas e movimentos permitidos",
+      "custo": "médio",
+      "prazo": "médio",
+      "eficacia": 0.6,
+      "observacao": "Menos conflitos por excesso de movimentos."
+    }
+  ],
+  "calming_necessario": [
+    {
+      "name": "Programa de traffic calming (lombadas, chicanes, zona 30)",
+      "custo": "médio",
+      "prazo": "médio",
+      "eficacia": 0.85,
+      "observacao": "Combina redução de velocidade e de conflitos."
+    }
+  ]
+}
