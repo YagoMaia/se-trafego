@@ -1,0 +1,33 @@
+{
+  "nome": "Caso 01 - Intersecao arterial saturada",
+  "descricao": "Arterial de alto fluxo, ciclo curto, fila longa e historico de acidentes com pedestres.",
+  "fatos": {
+    "volume_veiculos_veh_h": 1900,
+    "capacidade_veh_h": 1800,
+    "n_fases": 4,
+    "tempo_perdas_s": 12,
+    "ciclo_atual_s": 90,
+    "verde_principal_s": 30,
+    "desfase_s": 0,
+    "fila_max_m": 160,
+    "delay_medio_s": 95,
+    "velocidade_nominal_kmh": 60,
+    "volume_pedestres_peds_h": 180,
+    "largura_travessia_m": 22,
+    "acidentes_5anos": 12,
+    "acidentes_com_pedestre": 4,
+    "tipo_via": "arterial",
+    "zoneamento": "misto",
+    "equipamentos_sensibles": true,
+    "visibilidade_boa": true,
+    "sinalizacao_adequada": false,
+    "iluminacao_noturna": true,
+    "n_faixas": 2
+  },
+  "diagnosticos_esperados": [
+    "congestao_critica",
+    "capacidade_esgotada",
+    "conflito_pedestre_agudo",
+    "ponto_critico_acidentes"
+  ]
+}

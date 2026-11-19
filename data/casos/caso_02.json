@@ -1,0 +1,33 @@
+{
+  "nome": "Caso 02 - Coletora residencial com problema de velocidade",
+  "descricao": "Intersecao em zona residencial, ciclo longo para a demanda e deficiências de segurança.",
+  "fatos": {
+    "volume_veiculos_veh_h": 700,
+    "capacidade_veh_h": 900,
+    "n_fases": 3,
+    "tempo_perdas_s": 8,
+    "ciclo_atual_s": 100,
+    "verde_principal_s": 20,
+    "desfase_s": 0,
+    "fila_max_m": 40,
+    "delay_medio_s": 70,
+    "velocidade_nominal_kmh": 50,
+    "volume_pedestres_peds_h": 60,
+    "largura_travessia_m": 12,
+    "acidentes_5anos": 7,
+    "acidentes_com_pedestre": 2,
+    "tipo_via": "coletora",
+    "zoneamento": "residencial",
+    "equipamentos_sensibles": true,
+    "visibilidade_boa": true,
+    "sinalizacao_adequada": false,
+    "iluminacao_noturna": false,
+    "n_faixas": 1
+  },
+  "diagnosticos_esperados": [
+    "excesso_velocidade_residencial",
+    "zona_sensivel_velocidade",
+    "sinalizacao_deficiente",
+    "ciclo_subdimensionado"
+  ]
+}

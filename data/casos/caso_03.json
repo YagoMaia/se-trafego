@@ -1,0 +1,33 @@
+{
+  "nome": "Caso 03 - Arterial com conflito pedestre",
+  "descricao": "Travessia larga e pedestres intensos com verde insuficiente.",
+  "fatos": {
+    "volume_veiculos_veh_h": 1200,
+    "capacidade_veh_h": 1400,
+    "n_fases": 4,
+    "tempo_perdas_s": 10,
+    "ciclo_atual_s": 80,
+    "verde_principal_s": 15,
+    "desfase_s": 40,
+    "fila_max_m": 90,
+    "delay_medio_s": 60,
+    "velocidade_nominal_kmh": 70,
+    "volume_pedestres_peds_h": 250,
+    "largura_travessia_m": 25,
+    "acidentes_5anos": 9,
+    "acidentes_com_pedestre": 6,
+    "tipo_via": "arterial",
+    "zoneamento": "comercial",
+    "equipamentos_sensibles": false,
+    "visibilidade_boa": false,
+    "sinalizacao_adequada": true,
+    "iluminacao_noturna": true,
+    "n_faixas": 3
+  },
+  "diagnosticos_esperados": [
+    "conflito_pedestre_agudo",
+    "verde_pedestre_insuficiente",
+    "prioridade_pedestre_alta",
+    "travessia_longa_sem_refugio"
+  ]
+}

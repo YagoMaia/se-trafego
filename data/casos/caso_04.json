@@ -1,0 +1,31 @@
+{
+  "nome": "Caso 04 - Intersecao ociosa",
+  "descricao": "Semaforo com ciclo longo para uma demanda baixa.",
+  "fatos": {
+    "volume_veiculos_veh_h": 200,
+    "capacidade_veh_h": 800,
+    "n_fases": 3,
+    "tempo_perdas_s": 6,
+    "ciclo_atual_s": 90,
+    "verde_principal_s": 25,
+    "desfase_s": 0,
+    "fila_max_m": 20,
+    "delay_medio_s": 15,
+    "velocidade_nominal_kmh": 40,
+    "volume_pedestres_peds_h": 30,
+    "largura_travessia_m": 8,
+    "acidentes_5anos": 1,
+    "acidentes_com_pedestre": 0,
+    "tipo_via": "local",
+    "zoneamento": "residencial",
+    "equipamentos_sensibles": false,
+    "visibilidade_boa": true,
+    "sinalizacao_adequada": true,
+    "iluminacao_noturna": true,
+    "n_faixas": 2
+  },
+  "diagnosticos_esperados": [
+    "ociosidade_semaforica",
+    "ciclo_excessivo"
+  ]
+}
