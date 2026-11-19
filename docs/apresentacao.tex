@@ -1,0 +1,556 @@
+% SE-TRAFEGO — apresentacao do projeto
+% Compilavel diretamente no Overleaf (pdflatex). Sem arquivos externos.
+\documentclass[10pt]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{crane}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{listings}
+\usepackage{textcomp}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+
+\lstset{
+  basicstyle=\footnotesize\ttfamily,
+  breaklines=true,
+  frame=single,
+  columns=fullflexible,
+  keepspaces=true
+}
+
+\definecolor{accent}{RGB}{0,90,140}
+\setbeamercolor{structure}{fg=accent}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{navigation symbols}{}
+
+\title[SE-TRAFEGO]{SE-TRAFEGO}
+\subtitle{Sistema especialista de diagnóstico de interseções semaforizadas}
+\author{Sistemas Especialistas --- Prof. Nilton Alves Maia}
+\institute{Engenharia de Tráfego}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Roteiro}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\section{Motivação}
+
+\begin{frame}{O problema}
+  Interseções semaforizadas concentram os problemas da circulação urbana:
+  saturação, atraso, conflito veículo--pedestre e acidentes.
+
+  \vspace{4pt}
+  \textbf{Como se decide hoje?} Conhecimento de especialista aplicado de forma
+  heurística:
+
+  \begin{quote}
+    ``se $v/c > 0{,}9$ e o atraso médio passa de 80~s, a interseção está
+    em colapso''
+  \end{quote}
+
+  \vspace{4pt}
+  Esse conhecimento \textbf{existe, é normativo e é explícito} --- HCM, Green
+  Book (ITE), fórmula de Webster, Manual Brasileiro de Sinalização.
+  \alert{É exatamente o material de um sistema especialista.}
+\end{frame}
+
+\begin{frame}{Objetivos do sistema}
+  Dado um conjunto de observações de campo de uma interseção, o SE-TRAFEGO
+  produz três saídas:
+
+  \begin{enumerate}
+    \item \textbf{Diagnóstico} --- ordenado por grau de confiança
+      (\texttt{congestao\_critica}, \texttt{conflito\_pedestre\_agudo}, \ldots)
+    \item \textbf{Prescrição} --- medidas de engenharia hierarquizadas por
+      prioridade, custo e prazo
+    \item \textbf{Explicação} --- a cadeia de raciocínio que levou a cada
+      conclusão
+  \end{enumerate}
+
+  \vspace{6pt}
+  \alert{Não é uma calculadora}: há incerteza, conflito de regras e
+  justificativa auditável.
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\section{O que é um sistema especialista}
+
+\begin{frame}{Por que um SE e não um modelo de aprendizado}
+  \begin{columns}
+    \begin{column}{0.52\textwidth}
+      \textbf{Modelo estatístico}
+      \begin{itemize}
+        \item aprende correlações de grandes volumes de dados
+        \item não diz \emph{por quê} receitou uma medida
+        \item difícil de contestar antes de gastar dinheiro público
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Sistema especialista}
+      \begin{itemize}
+        \item conhecimento humano declarado, regra por regra
+        \item cada conclusão tem trilha auditável até uma fonte normativa
+        \item funciona bem com poucos dados e domínio estreito
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vspace{8pt}
+  Escolha deliberada: \textbf{nenhuma biblioteca de IA externa}; o motor de
+  inferência é escrito à mão.
+\end{frame}
+
+\begin{frame}{Componentes de um SE presentes no projeto}
+  \begin{itemize}
+    \item \textbf{Representação do conhecimento} --- regras de produção
+      $IF\ \cdots\ THEN\ \cdots\ CF$ e frames de medidas
+    \item \textbf{Meta-inferência} --- fatos calculados (Webster, $v/c$,
+      verde de pedestre, LOS)
+    \item \textbf{Motor de inferência} --- encadeamento para frente com ciclo
+      reconhecer $\to$ resolver $\to$ atuar
+    \item \textbf{Incerteza} --- fatores de certeza estilo MYCIN
+    \item \textbf{Explicabilidade} --- rastreio de cada disparo de regra
+    \item \textbf{Aquisição do conhecimento} --- planilha do especialista
+      convertida em base de regras
+    \item \textbf{Validação} --- comparação com o veredito de um especialista
+      humano
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\section{Arquitetura}
+
+\begin{frame}{Arquitetura do SE-TRAFEGO}
+  \begin{tikzpicture}[
+      node distance=9mm,
+      box/.style={draw=accent, thick, rounded corners=3pt,
+                  text width=32mm, align=center, minimum height=9mm, fill=white},
+      arr/.style={-{Latex}, thick, accent}
+    ]
+    \node[box] (user)     {Interface CLI\\ \scriptsize entrevista e arquivos};
+    \node[box, below=of user] (facts) {Dicionário do domínio\\ \scriptsize fatos e validação};
+    \node[box, below=of facts] (meta) {Meta-inferência\\ \scriptsize Webster, $v/c$, LTSC, LOS};
+    \node[box, below=of meta] (engine) {Motor de inferência\\ \scriptsize forward chaining e CF};
+    \node[box, right=16mm of engine] (kb) {Base de conhecimento\\ \scriptsize regras e frames};
+    \node[box, below=of engine] (out) {Relatório Markdown\\ \scriptsize diagnóstico, medidas, ``por quê''};
+
+    \draw[arr] (user)   -- (facts);
+    \draw[arr] (facts)  -- (meta);
+    \draw[arr] (meta)   -- (engine);
+    \draw[arr] (engine) -- (out);
+    \draw[arr] (kb)     -- (engine);
+  \end{tikzpicture}
+
+  \vspace{4pt}
+  \scriptsize Regras e medidas são dados, não código: o especialista edita
+  CSV/JSON e o sistema os materializa.
+\end{frame}
+
+\begin{frame}{Escopo implementado}
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+        \item \textbf{38} regras de produção
+        \item \textbf{5} assuntos: demanda, timing, pedestre, segurança,
+          geometria
+        \item \textbf{22} atributos de entrada
+        \item \textbf{38} diagnósticos possíveis
+        \item \textbf{38} frames de medidas (custo, prazo, eficácia)
+        \item \textbf{7} fatos derivados calculados
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+        \item \textbf{5} casos de validação
+        \item \textbf{63} testes automatizados
+        \item profundidade máxima de encadeamento: \textbf{2} níveis
+        \item motor encadea até ponto fixo (limite de 20 ciclos nunca
+          atingido)
+        \item relatório final em Markdown com proveniência de cada fato
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\section{Representação do conhecimento}
+
+\begin{frame}{Regras de produção}
+  Cada regra tem identificadores, condição composta, conclusão, CF e fonte:
+
+  \begin{lstlisting}
+  R001, demanda,
+    grau_saturacao >= 0.90 ; delay_medio_s > 80
+      -> congestao_critica          CF 0.85
+  R020, pedestre,
+    volume_pedestres_peds_h >= 100 ; acidentes_com_pedestre >= 3
+      -> conflito_pedestre_agudo    CF 0.80
+  R012, timing,
+    deficit_verde_pedestre_s > 5 ; volume_pedestres_peds_h >= 50
+      -> verde_pedestre_insuficiente CF 0.70
+  \end{lstlisting}
+
+  \vspace{4pt}
+  \texttt{;} $=$ AND, $|$ $=$ OR. Condições numéricas podem comparar dois
+  fatos: \texttt{ciclo\_atual\_s < ciclo\_webster\_s - 10}.
+\end{frame}
+
+\begin{frame}{Por que não \texttt{eval()}}
+  Uma condição \emph{não} é uma string executada. Ela é parseada em um objeto
+  \texttt{Condition(atributo, operador, valor ou expressão)}.
+
+  \vspace{4pt}
+  Expressões aritméticas são validadas por regex antes de qualquer avaliação:
+
+  \begin{lstlisting}
+  SAFE_EXPRESSION_RE = r"^[A-Za-z0-9_]+\s*([-+*/]\s*[A-Za-z0-9_()]+\s*)*$"
+  \end{lstlisting}
+
+  \vspace{4pt}
+  \alert{Consequência}: regras são dados auditáveis, e o sistema não executa
+  código arbitrário vindo de uma planilha.
+\end{frame}
+
+\begin{frame}{Frames de medidas (prescrição)}
+  Cada diagnóstico aponta para medidas com atributos:
+
+  \begin{lstlisting}
+  "conflito_pedestre_agudo": [
+    { "name": "Travessia semaforizada com tempo exclusivo de pedestre",
+      "custo": "medio", "prazo": "curto", "eficacia": 0.80,
+      "observacao": "Eliminar conflito direto veiculo-pedestre" }
+  ]
+  \end{lstlisting}
+
+  \vspace{4pt}
+  Prioridade da medida:
+  \[
+    \text{score} = CF_{\text{diagnóstico}} \times \text{eficácia}_{\text{medida}}
+  \]
+  alta se $\text{score} \ge 0{,}6$; média se $\ge 0{,}4$; baixa abaixo disso.
+\end{frame}
+
+\begin{frame}{Meta-inferência: fatos que não são observados}
+  \begin{columns}
+    \begin{column}{0.55\textwidth}
+      \begin{itemize}
+        \item grau de saturação
+          \[ v/c = \frac{\text{volume}}{\text{capacidade}} \]
+        \item ciclo ótimo de Webster
+          \[ C_0 = \frac{3N + 8\,(v/c)}{1 - v/c} \]
+        \item verde mínimo de pedestre (LTSC)
+          \[ t_p = 3 + \frac{W}{1{,}2} \]
+        \item LOS semafórica a partir do atraso médio (A--F)
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \textbf{Decisão consciente:} o ciclo de Webster é limitado a 180~s.
+      A fórmula diverge quando $v/c \to 1$, e um ciclo infinito não é uma
+      medida engenhável.
+
+      \vspace{6pt}
+      Esses fatos entram no encadeamento \emph{como qualquer outro fato}:
+      \texttt{grau\_saturacao} dispara regras de demanda e de timing.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\section{Motor de inferência}
+
+\begin{frame}{Encadeamento para frente}
+  \begin{tikzpicture}[
+      node distance=13mm,
+      box/.style={draw=accent, thick, rounded corners=3pt,
+                  text width=26mm, align=center, minimum height=10mm, fill=white},
+      arr/.style={-{Latex}, thick, accent}
+    ]
+    \node[box] (ctx)  {Contexto\\ \scriptsize fatos + crenças};
+    \node[box, right=of ctx] (rec) {Reconhecer\\ \scriptsize regras aplicáveis};
+    \node[box, right=of rec] (res) {Resolver\\ \scriptsize combinar CFs};
+    \node[box, below=of res] (act) {Atuar\\ \scriptsize nova crença};
+
+    \draw[arr] (ctx)  -- (rec);
+    \draw[arr] (rec)  -- (res);
+    \draw[arr] (res)  -- (act);
+    \draw[arr] (act.west) -- ++(-3,0) |- (ctx.south)
+      node[midway, above, scriptsize] {até ponto fixo};
+  \end{tikzpicture}
+
+  \vspace{6pt}
+  \textbf{Resolução de conflitos:} não vence ``a regra com maior CF''. Todas as
+  regras aplicáveis contribuem e seus CFs são \emph{combinados}. Convergência
+  aumenta a confiança; divergência a reduz.
+\end{frame}
+
+\begin{frame}{Propagação e combinação da incerteza}
+  Confiança do antecedente: fatos observados valem $1$; conclusões inferidas
+  valem seu CF acumulado.
+
+  \[
+    CF_{\text{contribuído}} = CF_{\text{regra}} \times CF_{\text{antecedente}}
+  \]
+
+  \vspace{4pt}
+  Combinação (MYCIN):
+  \[
+  CF_{\text{comb}} =
+  \begin{cases}
+    CF_1 + CF_2 - CF_1 CF_2, & \text{mesmo sinal}\\[4pt]
+    \dfrac{CF_1 + CF_2}{1 - \min(|CF_1|,|CF_2|)}, & \text{sinais opostos}
+  \end{cases}
+  \]
+
+  \vspace{4pt}
+  Exemplo: duas regras independentes concluem
+  \texttt{conflito\_pedestre\_agudo} com $0.80$ e $0.60$
+  $\Rightarrow$ $CF = 0.92$.
+
+  \vspace{4pt}
+  Limiares: $CF < 0.2$ irrelevante; $CF \ge 0.5$ diagnóstico adotado.
+\end{frame}
+
+\begin{frame}{Encadeamento real (profundidade 2)}
+  \begin{lstlisting}
+  R020: volume_pedestres_peds_h >= 100; acidentes_com_pedestre >= 3
+        -> conflito_pedestre_agudo        CF 0.80
+
+  R022: conflito_pedestre_agudo >= 0.5; verde_pedestre_insuficiente >= 0.5
+        -> prioridade_pedestre_alta       CF 0.80
+  \end{lstlisting}
+
+  \vspace{4pt}
+  O antecedente de uma regra \emph{é a conclusão de outra}: é isso que
+  transforma um conjunto de \texttt{if} em um sistema especialista. A auditoria
+  mede essa profundidade automaticamente.
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\section{Aquisição e qualidade do conhecimento}
+
+\begin{frame}{O especialista não programa}
+  \begin{lstlisting}
+  id,assunto,condicao,conclusao,cf,fonte
+  R012,timing,deficit_verde_pedestre_s > 5; volume_pedestres_peds_h >= 50,
+       verde_pedestre_insuficiente,0.70,"HCM 6th ed., cap. 23"
+  \end{lstlisting}
+
+  \vspace{4pt}
+  \texttt{ingestar} converte a planilha em \texttt{rules.json}. A planilha é a
+  fonte de verdade; o JSON é uma materialização.
+
+  \vspace{6pt}
+  \textbf{Fontes de fatos}
+  \begin{itemize}
+    \item OpenStreetMap (Overpass): tipo de via, faixas, velocidade,
+      presença de semáforo
+    \item planilha de levantamento de campo: volumes, \texttt{timing}, fila,
+      atraso, acidentes
+    \item entrevista guiada: o sistema pergunta \emph{só o que as regras
+      precisam}
+  \end{itemize}
+  Cada fato guarda sua proveniência, e o relatório distingue dado medido de
+  dado estimado.
+\end{frame}
+
+\begin{frame}{Calibração dos fatores de certeza}
+  Os CF iniciais vêm da literatura. O especialista registra vereditos
+  (\texttt{confirma}, \texttt{contradiz}, \texttt{neutro}) por regra e caso:
+
+  \[
+  e = \frac{n_{\text{confirma}} - n_{\text{contradiz}}}
+          {n_{\text{confirma}} + n_{\text{contradiz}} + 1}
+  \qquad
+  CF_{\text{cal}} = \min\!\bigl(0.95,\; CF_{\text{orig}}(1+e)\bigr)
+  \]
+
+  \vspace{6pt}
+  \begin{tabular}{lccc}
+    \hline
+    Regra & CF inicial & CF calibrado & Veredito do especialista \\
+    \hline
+    R013 \texttt{falta\_coordenacao} & 0.50 & 0.17 & contradiz (2) \\
+    R002 \texttt{congestao\_significativa} & 0.70 & 0.35 & contradiz \\
+    R020 \texttt{conflito\_pedestre\_agudo} & 0.80 & 0.95 & confirma (2) \\
+    \hline
+  \end{tabular}
+
+  \vspace{6pt}
+  R013 cai abaixo do limiar de relevância: o sistema \textbf{parou} de
+  diagnosticar falta de coordenação em interseções isoladas.
+
+  \vspace{4pt}
+  \alert{Teto 0.95}: um especialista humano nunca afirma certeza absoluta.
+\end{frame}
+
+\begin{frame}{Auditoria de consistência}
+  Um SE só é confiável se sua base é verificável. O comando \texttt{auditar}
+  procura:
+
+  \begin{itemize}
+    \item IDs duplicados, CF fora de $(0,1]$, regras sem condição
+    \item condições sobre atributos que não existem no domínio
+    \item regras redundantes (mesmas condições, mesma conclusão)
+    \item contradições (mesmas condições, conclusões diferentes)
+    \item conclusões sem medida associada
+    \item medidas nunca acionadas
+    \item atributos coletados e nunca utilizados
+      \emph{com fechamento} --- \texttt{capacidade\_veh\_h} conta, ainda que
+      só entre pela derivação de $v/c$
+  \end{itemize}
+
+  \vspace{6pt}
+  Resultado atual: \textbf{38 regras, 0 problemas bloqueantes}.
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\section{Explicabilidade}
+
+\begin{frame}{Cada conclusão tem trilha}
+  \begin{lstlisting}
+  congestao_critica (confianca 0.95)
+    [R001] se grau_saturacao = 1.056 e delay_medio_s = 95
+           -> congestao_critica
+           (CF regra 0.95 x antecedente 1.00 = 0.95; acumulado 0.95)
+           fonte: HCM 6th ed., cap. 19 (LOS F)
+  \end{lstlisting}
+
+  \vspace{6pt}
+  O engenheiro pode \textbf{confirmar ou contestar} cada inferencia antes de
+  gastar orçamento. Esta é a diferença central frente a um modelo de caixa
+  negra: o SE mostra \emph{por quê}.
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\section{Validação}
+
+\begin{frame}{Comparação com especialista humano}
+  \begin{tabular}{llrrr}
+    \hline
+    Caso & Perfil & Esperado & Recuperado & Regras disparadas \\
+    \hline
+    caso\_01 & arterial saturada, $v/c=1.06$, LOS F & 4 & 4 & 17 \\
+    caso\_02 & residencial, velocidade e acidentes & 4 & 4 & 6 \\
+    caso\_03 & travessia de 25 m, 250 pedestres/h & 4 & 4 & 15 \\
+    caso\_04 & semáforo ocioso, $v/c=0.25$ & 2 & 2 & 3 \\
+    caso\_05 & interseção real (geometria do OSM) & 4 & 4 & 19 \\
+    \hline
+    \textbf{Global} & & \textbf{18} & \textbf{18} & \\
+    \hline
+  \end{tabular}
+
+  \vspace{6pt}
+  \textbf{Precisão global: 1.00} (base original e base calibrada).
+
+  \vspace{4pt}
+  \textbf{63 testes} cobrem motor, fórmula de CF, Webster, LTSC, parsing,
+  calibração, auditoria, fontes externas e relatório.
+\end{frame}
+
+\begin{frame}{O mesmo sistema, receitas opostas}
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \textbf{caso\_01 --- arterial saturada}
+      \begin{itemize}
+        \item \texttt{congestao\_critica} (0.95)
+        \item \texttt{capacidade\_esgotada} (0.95)
+        \item prescrição: reprogramar plano semafórico, plano de black spot,
+          travessia semaforizada
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{caso\_04 --- semáforo ocioso}
+      \begin{itemize}
+        \item \texttt{ciclo\_excessivo} (0.95)
+        \item \texttt{ociosidade\_semaforica} (0.83)
+        \item prescrição: reduzir ciclo ou \emph{sair} do controle
+          semafórico
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vspace{6pt}
+  Não é um parâmetro ajustado: é a base de conhecimento que produz decisões
+  distintas para contextos distintos.
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\section{Limitações e conclusão}
+
+\begin{frame}{Limitações honestas}
+  \begin{itemize}
+    \item 38 regras cobrem os problemas mais comuns, não interseções
+      complexas (rotatórias, viadutos, corredores de transporte coletivo)
+    \item volumes e acidentabilidade não vêm de sensores: sem levantamento de
+      campo, o diagnóstico é tão bom quanto os dados informados
+    \item o sistema prescreve, não simula --- não substitui SUMO/PTV
+    \item a calibração usa vereditos de um especialista; a generalização
+      exige mais vereditos e mais de um profissional
+    \item o caso real (05) tem geometria do OSM e volumetria ilustrativa,
+      expressamente marcada no arquivo e no relatório
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Conclusão}
+  O projeto entrega os elementos que a disciplina exige:
+
+  \begin{enumerate}
+    \item conhecimento representado em regras de produção e frames
+    \item meta-inferência numérica alimentando a inferência simbólica
+    \item encadeamento para frente com resolução de conflitos
+    \item incerteza explícita com fatores de certeza combinados
+    \item aquisição de conhecimento por planilha, sem programar
+    \item auditoria da base e validação contra especialista
+    \item explicabilidade auditável de cada recomendação
+  \end{enumerate}
+
+  \vspace{6pt}
+  \alert{Resultado}: um especialista de tráfego replicado em regras --- e
+  contestável regra por regra.
+\end{frame}
+
+\begin{frame}{Como reproduzir}
+  \begin{lstlisting}
+  uv sync
+  uv run setrafego ingestar --csv data/regras_experto.csv \
+      --out src/setrafego/knowledge/rules.json
+  uv run setrafego calibrar
+  uv run setrafego auditar --out docs/auditoria_base.txt
+  uv run setrafego diagnostico --caso data/casos/caso_01.json --explicar
+  uv run setrafego entrevista --assunto pedestre
+  uv run setrafego validar
+  uv run setrafego relatorio --caso data/casos/caso_01.json
+  uv run python scripts/demo.py
+  uv run pytest
+  \end{lstlisting}
+\end{frame}
+
+\begin{frame}{Perguntas prováveis}
+  \begin{description}
+    \item[Por que não rede neural?] Porque a decisão envolve dinheiro
+      público e precisa ser justificável; o conhecimento do domínio já é
+      explícito e normativo.
+    \item[Qual a estratégia de resolução de conflitos?] Não é ``a maior CF
+      vence'': todas as regras aplicáveis contribuem e os CFs se combinam.
+    \item[E se duas regras concluem o oposto?] A auditoria detecta regras com
+      as mesmas condições e conclusões diferentes antes de inferir.
+    \item[Como o motor termina?] Roda até ponto fixo; nenhuma regra é
+      reavalida duas vezes.
+    \item[Os dados são reais?] Geometria do caso 05 vem do OpenStreetMap;
+      volumes, fila, atraso e acidentes são de planilha modelo.
+  \end{description}
+\end{frame}
+
+\end{document}

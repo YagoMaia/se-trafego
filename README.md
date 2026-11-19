@@ -134,3 +134,20 @@ resultado é salvo em `docs/auditoria_base.txt`.
 - `docs/relatorios/` — laudos Markdown gerados pela demo.
 - `docs/relatorio_modelo.md` — estrutura do relatório final da disciplina.
 - `docs/roteiro_demo.md` — roteiro para a apresentação em sala.
+- `docs/apresentacao.tex` — slides Beamer (25 frames) para compilar no Overleaf.
+
+### Apresentação em LaTeX
+
+`docs/apresentacao.tex` compila direto no Overleaf (engine `pdflatex`), sem
+arquivos externos: diagramas da arquitetura e do ciclo de inferência são TikZ
+inline. Para compilar localmente, se houver TeX instalado:
+
+```bash
+pdflatex docs/apresentacao.tex
+```
+
+Verificação rápida de balanceamento de ambientes e chaves:
+
+```bash
+uv run python scripts/check_tex.py
+```
