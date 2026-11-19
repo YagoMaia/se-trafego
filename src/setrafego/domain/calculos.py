@@ -22,6 +22,26 @@ LOS_LIMITS = (
     (80.0, "E"),
 )
 
+DERIVED_NAMES = (
+    "grau_saturacao",
+    "ciclo_webster_s",
+    "excesso_ciclo_s",
+    "verde_pedestre_necessario_s",
+    "deficit_verde_pedestre_s",
+    "los_semaforica",
+    "participacao_pedestre_acidentes",
+)
+
+DERIVED_INPUTS = {
+    "grau_saturacao": {"volume_veiculos_veh_h", "capacidade_veh_h"},
+    "ciclo_webster_s": {"tempo_perdas_s", "n_fases", "grau_saturacao"},
+    "excesso_ciclo_s": {"ciclo_atual_s", "ciclo_webster_s"},
+    "verde_pedestre_necessario_s": {"largura_travessia_m"},
+    "deficit_verde_pedestre_s": {"verde_pedestre_necessario_s", "verde_principal_s"},
+    "los_semaforica": {"delay_medio_s"},
+    "participacao_pedestre_acidentes": {"acidentes_com_pedestre", "acidentes_5anos"},
+}
+
 
 def grau_saturacao(volume_veh_h: float, capacidade_veh_h: float) -> float:
     """Relacao volume/capacidade (v/c) da abordagem critica."""

@@ -20,7 +20,7 @@ def test_parse_condicao_booleana():
 
 def test_parse_condicao_lista():
     condition = _parse("tipo_via in arterial|coletora")
-    assert condition.value == ["arterial", "coletora"]
+    assert condition.value == ("arterial", "coletora")
 
 
 def test_parse_condicao_numerica():
@@ -45,6 +45,12 @@ def test_condicao_com_expressao():
     assert condition.expression == "ciclo_webster_s - 10"
     assert condition.evaluate({"ciclo_atual_s": 90, "ciclo_webster_s": 180})
     assert not condition.evaluate({"ciclo_atual_s": 175, "ciclo_webster_s": 180})
+
+
+def test_comparacao_de_texto_ignora_maieusculas():
+    condition = _parse("los_semaforica in D|E|F")
+    assert condition.evaluate({"los_semaforica": "F"})
+    assert not condition.evaluate({"los_semaforica": "A"})
 
 
 def _parse(text: str):

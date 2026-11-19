@@ -20,9 +20,11 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from setrafego.domain.facts import FALSE_WORDS, TRUE_WORDS
+from setrafego.domain.calculos import DERIVED_NAMES
+from setrafego.domain.facts import ATTRIBUTES, FALSE_WORDS, TRUE_WORDS
 
 OPERATORS = ("==", "!=", ">=", "<=", ">", "<", "in", "not in")
+CONTEXT_NAMES = set(ATTRIBUTES) | set(DERIVED_NAMES)
 
 CONDITION_RE = re.compile(
     r"^\s*([a-z_][a-z0-9_]*)\s+(" + "|".join(re.escape(op) for op in OPERATORS) + r")\s+(.+?)\s*$"
@@ -31,6 +33,16 @@ CONDITION_RE = re.compile(
 # Expressao aritmetica simples permitidas no lado direito de uma condicao,
 # como "ciclo_webster_s - 10". A validacao por regex impede qualquer outro codigo.
 SAFE_EXPRESSION_RE = re.compile(r"^[A-Za-z0-9_]+\s*([-+*/]\s*[A-Za-z0-9_()]+\s*)*$")
+
+
+def _normalize(value: Any) -> Any:
+    """Normalizar textos para comparacoes entre maiusculas e minusculas."""
+    return value.lower() if isinstance(value, str) else value
+
+
+def _as_value(value: Any) -> Any:
+    """Guardar listas como tuplas para que as condicoes continuem hashables."""
+    return tuple(value) if isinstance(value, list) else value
 
 
 def eval_expression(expression: str, context: dict[str, Any]) -> Any:
@@ -77,13 +89,13 @@ class Condition:
         actual = context[self.attribute]
         target = self.resolved_value(context)
         if self.operator == "in":
-            return actual in target
+            return _normalize(actual) in [_normalize(v) for v in target]
         if self.operator == "not in":
-            return actual not in target
+            return _normalize(actual) not in [_normalize(v) for v in target]
         if self.operator == "==":
-            return actual == target
+            return _normalize(actual) == _normalize(target)
         if self.operator == "!=":
-            return actual != target
+            return _normalize(actual) != _normalize(target)
         if actual is None:
             return False
         if self.operator == ">=":
@@ -153,14 +165,16 @@ def parse_condition(text: str) -> Condition:
     attribute, operator, raw_value = match.groups()
 
     if operator in ("in", "not in"):
-        value = [parse_value(item) for item in raw_value.split("|")]
+        value = tuple(parse_value(item) for item in raw_value.split("|"))
         return Condition(attribute, operator, value)
 
     low = raw_value.strip().lower()
     if re.fullmatch(r"[a-z]+", low) and (low in TRUE_WORDS or low in FALSE_WORDS):
         return Condition(attribute, operator, low in TRUE_WORDS)
 
-    if re.search(r"[A-Za-z_]", raw_value) and SAFE_EXPRESSION_RE.match(raw_value):
+    if low in CONTEXT_NAMES or (
+        re.search(r"[-+*/()]", raw_value) and SAFE_EXPRESSION_RE.match(raw_value)
+    ):
         return Condition(attribute, operator, expression=raw_value)
     return Condition(attribute, operator, parse_value(raw_value))
 
@@ -170,7 +184,7 @@ def condition_from_dict(data: dict[str, Any]) -> Condition:
     return Condition(
         data["atributo"],
         data["operador"],
-        data.get("valor"),
+        _as_value(data.get("valor")),
         data.get("valor_expressao"),
     )
 

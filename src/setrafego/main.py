@@ -9,6 +9,7 @@ from pathlib import Path
 
 from setrafego import __version__
 from setrafego.domain.facts import validate_facts
+from setrafego.inference.audit import audit_files
 from setrafego.inference.calibration import (
     apply_calibration,
     calibrate,
@@ -139,6 +140,18 @@ def cmd_calibrar(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_auditar(args: argparse.Namespace) -> int:
+    """Auditar a consistencia da base de conhecimento."""
+    report = audit_files(args.regras, args.medidas)
+    text = report.render()
+    print(text)
+    if args.out:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(text, encoding="utf-8")
+        print(f"\nRelatorio salvo em {args.out}")
+    return 0 if report.blocking_count == 0 else 1
+
+
 def cmd_origem(args: argparse.Namespace) -> int:
     """Importar fatos observables de uma intersecao real do OpenStreetMap."""
     try:
@@ -236,6 +249,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_cal.add_argument("--feedback", type=Path, default=Path("data/feedback_especialista.csv"))
     p_cal.add_argument("--out", type=Path, default=Path("data/rules_calibradas.json"))
     p_cal.set_defaults(func=cmd_calibrar)
+
+    p_aud = sub.add_parser(
+        "auditar", help="auditar a consistencia da base de regras", parents=[common]
+    )
+    p_aud.add_argument("--out", type=Path, help="salvar o relatorio em um arquivo de texto")
+    p_aud.set_defaults(func=cmd_auditar)
 
     p_org = sub.add_parser("origem", help="importar fatos de uma intersecao real do OpenStreetMap")
     p_org.add_argument("--lat", type=float, required=True)

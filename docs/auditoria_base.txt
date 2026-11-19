@@ -1,0 +1,18 @@
+AUDITORIA DA BASE DE CONHECIMENTO
+==============================================================
+Regras analisadas: 38
+Problemas detectados: 0
+
+IDs duplicados: 0
+CF fora do intervalo (0, 1]: 0
+Regras sem condicao: 0
+Contradições: mesma condição, conclusões distintas: 0
+Regras redundantes: 0
+Atributos referenciados que não existem no domínio: 0
+Conclusões sem medida associada: 0
+Medidas nunca acionadas: 0
+Atributos do domínio nunca usados: 0
+Fatos derivados nunca usados por regras: 0
+Regras órfãs (nenhuma consequência prática): 0
+
+Profundidade maxima do encadeamento: 2

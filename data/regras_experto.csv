@@ -5,6 +5,7 @@ R003,demanda,grau_saturacao >= 1.00; fila_max_m > 150,,capacidade_esgotada,0.80,
 R004,demanda,fila_max_m > 120,,fila_excessiva,0.60,"ITE Traffic Engineering Handbook"
 R005,demanda,grau_saturacao < 0.35; fila_max_m < 30,,ociosidade_semaforica,0.55,"HCM 6th ed., cap. 19 (LOS A)"
 R006,demanda,volume_veiculos_veh_h >= 1500; grau_saturacao >= 0.75,,demanda_alta_concentrada,0.55,"Manual de Engenharia de Trafego (CGU)"
+R046,demanda,los_semaforica in D|E|F,,nivel_servicio_degradado,0.70,"HCM 6th ed., Exhibit 19-3"
 R007,demanda,participacao_pedestre_acidentes >= 0.30; acidentes_5anos >= 5,,pedestre_fator_dominante,0.60,"ITE Traffic Engineering Handbook"
 R010,timing,ciclo_atual_s < ciclo_webster_s - 10; grau_saturacao <= 0.90,,ciclo_subdimensionado,0.75,"Webster (1958)"
 R011,timing,excesso_ciclo_s > 30; grau_saturacao < 0.70,,ciclo_excessivo,0.65,"Webster (1958)"

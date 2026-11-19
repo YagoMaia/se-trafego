@@ -139,6 +139,29 @@
     "fonte": "Manual de Engenharia de Trafego (CGU)"
   },
   {
+    "id": "R046",
+    "assunto": "demanda",
+    "quando": {
+      "all": [
+        {
+          "atributo": "los_semaforica",
+          "operador": "in",
+          "valor": [
+            "d",
+            "e",
+            "f"
+          ]
+        }
+      ],
+      "any": []
+    },
+    "entao": {
+      "conclusao": "nivel_servicio_degradado",
+      "cf": 0.7
+    },
+    "fonte": "HCM 6th ed., Exhibit 19-3"
+  },
+  {
     "id": "R007",
     "assunto": "demanda",
     "quando": {
@@ -314,7 +337,7 @@
         {
           "atributo": "tipo_via",
           "operador": "==",
-          "valor_expressao": "arterial"
+          "valor": "arterial"
         }
       ],
       "any": []
@@ -477,7 +500,7 @@
         {
           "atributo": "tipo_via",
           "operador": "==",
-          "valor_expressao": "arterial"
+          "valor": "arterial"
         }
       ],
       "any": []
@@ -515,7 +538,7 @@
         {
           "atributo": "zoneamento",
           "operador": "==",
-          "valor_expressao": "residencial"
+          "valor": "residencial"
         },
         {
           "atributo": "velocidade_nominal_kmh",
@@ -779,7 +802,7 @@
         {
           "atributo": "tipo_via",
           "operador": "==",
-          "valor_expressao": "arterial"
+          "valor": "arterial"
         }
       ],
       "any": []

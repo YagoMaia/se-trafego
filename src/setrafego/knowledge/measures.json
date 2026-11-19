@@ -400,6 +400,15 @@
       "observacao": "Combina redução de velocidade e de conflitos."
     }
   ],
+  "nivel_servicio_degradado": [
+    {
+      "name": "Monitoramento contínuo e reavaliação do plano semafórico",
+      "custo": "baixo",
+      "prazo": "curto",
+      "eficacia": 0.6,
+      "observacao": "Los D/E/F indicam atraso acima do aceitável para uma arterial."
+    }
+  ],
   "intersecao_nao_semaforizada": [
     {
       "name": "Estudo de implantação de controle semafórico",
