@@ -1,18 +1,51 @@
-"""Verificacion simple de equilibrio de ambientes en el .tex."""
+"""Checagem rapida de sintaxe Beamer: ambientes e parenteses.
+
+Uso: uv run python scripts/check_tex.py [caminho.tex]
+"""
+
+from __future__ import annotations
 
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 
-src = Path("docs/apresentacao.tex").read_text(encoding="utf-8")
+DEFAULT = Path("docs/apresentacao.tex")
+BEGIN = re.compile(r"\\begin\{([^}]*)\}")
+END = re.compile(r"\\end\{([^}]*)\}")
 
-begins = Counter(re.findall(r"\\begin\{([^}]*)\}", src))
-ends = Counter(re.findall(r"\\end\{([^}]*)\}", src))
 
-bad = {k: (begins[k], ends[k]) for k in set(begins) | set(ends) if begins[k] != ends[k]}
-print("ambientes desbalanceados:", bad)
-print("diferencia de llaves:", src.count("{") - src.count("}"))
-print("frames:", src.count("\\begin{frame}"))
-print("tikzpicture:", src.count("\\begin{tikzpicture}"))
-print("lstlisting:", src.count("\\begin{lstlisting}"))
-print("columns:", src.count("\\begin{columns}"), src.count("\\end{columns}"))
+def scan(text: str) -> list[str]:
+    """Retornar avisos de desbalanceamento de ambientes e parenteses."""
+    problems = []
+
+    begins = Counter(BEGIN.findall(text))
+    ends = Counter(END.findall(text))
+    for name in sorted(set(begins) | set(ends)):
+        if begins[name] != ends[name]:
+            problems.append(f"ambiente desbalanceado: {name} ({begins[name]} x {ends[name]})")
+
+    balance = 0
+    for line in text.splitlines():
+        if line.lstrip().startswith("%"):
+            continue
+        balance += line.count("{") - line.count("}")
+    if balance:
+        problems.append(f"chaves desbalanceadas: saldo {balance}")
+
+    return problems
+
+
+def main() -> int:
+    """Executar a checagem e devolver 1 se houver problemas."""
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
+    text = path.read_text(encoding="utf-8")
+    problems = scan(text)
+    print(f"{path}: {text.count(chr(92) + 'begin{frame}')} frames")
+    for problem in problems:
+        print("  aviso:", problem)
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
